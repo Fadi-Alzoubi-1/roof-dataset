@@ -39,6 +39,28 @@ for s in samples:
         if len(t["polygon_xy"]) < 3:
             errors.append(f"{sid}/{t['id']}: trap polygon has <3 points")
     print(f"{sid}: {len(secs)} sections ({approved} approved), {len(traps)} traps, status={data['status']}")
+    cfile = d / "corrections.json"
+    if cfile.exists():
+        cdata = json.loads(cfile.read_text())
+        if cdata.get("sample_id") != sid:
+            errors.append(f"{sid}: corrections.json sample_id mismatch")
+        corrs = cdata["corrections"]
+        if "correction_count" in s and s["correction_count"] != len(corrs):
+            errors.append(f"{sid}: manifest correction_count {s['correction_count']} != {len(corrs)}")
+        for c in corrs:
+            for field in ["id", "date", "what_was_wrong", "lesson"]:
+                if not c.get(field):
+                    errors.append(f"{sid}/{c.get('id')}: correction missing {field}")
+            for side in ["before", "after"]:
+                for label, poly in c[side].items():
+                    if poly is None:
+                        continue
+                    if len(poly) < 3:
+                        errors.append(f"{sid}/{c['id']}: {side} polygon for {label} has <3 points")
+                    for x, y in poly:
+                        if not (0 <= x <= W and 0 <= y <= H):
+                            errors.append(f"{sid}/{c['id']}: {side} point {(x, y)} for {label} outside image")
+        print(f"{sid}: {len(corrs)} corrections")
 
 if errors:
     print("\nERRORS:")

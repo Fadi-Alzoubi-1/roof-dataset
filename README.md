@@ -26,9 +26,11 @@ samples/001-stone-creek-montgomery-tx/
   photo.png                   the satellite photo (real file, no Git LFS)
   sections.json               all sections + sample metadata (see format below)
   traps.json                  labeled NON-roof polygons, with the evidence for each
+  corrections.json            drawing mistakes: before/after polygons + the lesson
   mask.png                    binary mask: white = roof, black = not roof
   overlay.png                 photo + drawn section lines, for human checking
 tools/validate_dataset.py     checks every sample against this spec
+examples/load_sample.py       loads a sample, prints areas, redraws it (start here to consume the format)
 ```
 
 ## Coordinate system
@@ -75,6 +77,27 @@ until they are measured — never invent them.
 Traps are the areas an agent must NOT draw as roof: sidewalk, driveway, ground
 between buildings, shadows, vegetation. Each trap carries the evidence that
 proved it is not roof. Trap polygons may be approximate.
+
+## corrections.json format
+
+Corrections are the teaching core of this dataset: a real drawing mistake, the
+wrong polygons, the fixed polygons, and the lesson. An agent learns more from
+a mistake-and-fix than from a perfect drawing.
+
+```json
+{ "sample_id": "001-stone-creek-montgomery-tx",
+  "corrections": [ { "id": "c2", "date": "2026-11-29",
+                     "sections": ["7", "8", "9", "10"],
+                     "source": "how the mistake was caught",
+                     "before": { "7": [[788,445],[915,458],[925,750],[800,868]] },
+                     "after":  { "7": [[788,445],[924,581],[924,732],[800,868]] },
+                     "what_was_wrong": "The garage ridge was drawn almost the full depth of the roof.",
+                     "lesson": "On a hip roof, ridge ends sit about half the short side in from each end." } ] }
+```
+
+`before` / `after` map a section number (or a free label for something that
+was never a section) to a polygon in the same pixel coordinates. An `after`
+value of `null` means the drawing was removed and not replaced.
 
 ## Scale
 
