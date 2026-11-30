@@ -1,0 +1,94 @@
+# Roof Dataset — drawn the way roofs are built
+
+Satellite roof photos with hand-drawn roof sections, built so AI agents can learn
+how a real roof is drawn: simple straight lines, one closed polygon per section,
+the traps labeled, and every sample's verification status kept honest.
+
+## The drawing rules (the annotation standard)
+
+1. Draw with simple geometric shapes — straight lines only.
+2. Every boundary sits on the OUTER edge of a roof face, checked against the photo.
+3. A roof section has the SAME COLOR as the current roof. Bright concrete is a
+   sidewalk or driveway, never a roof. Dark bands are usually shadows.
+4. Shapes follow construction: on a hip roof the ridge ends sit about half the
+   short side in from each end, and hips run from the corners to the ridge ends.
+   Where the photo shows no line, geometry decides — then verify against the photo.
+5. Ground between buildings is not roof. A bridge (breezeway) roof between two
+   buildings IS roof, and it is the same color as the roofs it connects.
+6. Compare every drawing with the real photo before calling it done.
+
+## Repository layout
+
+```
+samples.jsonl                 one line per sample (the manifest — read this first)
+samples/000-template/         empty sample to copy when adding a roof
+samples/001-stone-creek-montgomery-tx/
+  photo.png                   the satellite photo (real file, no Git LFS)
+  sections.json               all sections + sample metadata (see format below)
+  traps.json                  labeled NON-roof polygons, with the evidence for each
+  mask.png                    binary mask: white = roof, black = not roof
+  overlay.png                 photo + drawn section lines, for human checking
+tools/validate_dataset.py     checks every sample against this spec
+```
+
+## Coordinate system
+
+All polygons use IMAGE PIXEL coordinates of that sample's `photo.png`:
+origin at the top-left corner, x to the right, y down. Points are [x, y] pairs
+listed in order around the polygon. The field is named `polygon_xy`.
+
+## sections.json format
+
+One file per sample carrying the metadata and every section:
+
+```json
+{ "sample_id": "001-stone-creek-montgomery-tx",
+  "address": "Montgomery, TX (street address withheld for publication)",
+  "image_width": 1280, "image_height": 1280,
+  "coordinate_system": "Pixel coordinates on photo.png, origin top-left, x right, y down.",
+  "status": "draft",
+  "buildings": ["main house", "garage"],
+  "meters_per_pixel": 0.0322,
+  "scale_method": "how the scale was derived",
+  "scale_uncertainty": 0.05,
+  "sections": [
+    { "id": "sec7_garage_west", "label": "Garage — west face",
+      "status": "draft",
+      "polygon_xy": [[788,445],[924,581],[924,732],[800,868]],
+      "area_sqft": null, "pitch": null,
+      "notes": "Ridge corrected by the half-short-side rule, 2026-11-29." } ] }
+```
+
+Section `status` is per-section and honest: `approved` only when the reviewer
+approved that section, otherwise `draft`. `area_sqft` and `pitch` stay null
+until they are measured — never invent them.
+
+## traps.json format
+
+```json
+{ "sample_id": "001-stone-creek-montgomery-tx",
+  "traps": [ { "id": "trap-sidewalk-bright-rectangle", "label": "Sidewalk",
+               "polygon_xy": [[732,480],[790,482],[790,562],[732,560]],
+               "evidence": "Measured brightness 220; the roof measures ~116-152." } ] }
+```
+
+Traps are the areas an agent must NOT draw as roof: sidewalk, driveway, ground
+between buildings, shadows, vegetation. Each trap carries the evidence that
+proved it is not roof. Trap polygons may be approximate.
+
+## Scale
+
+`meters_per_pixel` plus `scale_method` and `scale_uncertainty` (0.05 = ±5%).
+A null value means the sample is not calibrated yet. An estimate must always
+say it is an estimate.
+
+## Adding a sample
+
+1. Copy `samples/000-template/` to `samples/NNN-name/`.
+2. Add the photo, draw the sections by the rules, label the traps.
+3. Append one line to `samples.jsonl`.
+4. Run `python3 tools/validate_dataset.py` — it must pass.
+
+## License
+
+MIT (see LICENSE). Change it before publishing if you want different terms.

@@ -1,0 +1,311 @@
+{
+ "sample_id": "001-stone-creek-montgomery-tx",
+ "address": "Montgomery, TX (street address withheld for publication)",
+ "photo_file": "photo.png",
+ "overlay_file": "overlay.png",
+ "image_width": 1280,
+ "image_height": 1280,
+ "coordinate_system": "Pixel coordinates on photo.png, origin top-left, x right, y down. Photo is the rule-13 cleared Google satellite photo (enh13-C) Fadi confirmed clear on 2026-11-25.",
+ "status": "draft",
+ "status_note": "Sections 1-3 approved by Fadi on 2026-11-29. Sections 4-11 drawn 2026-11-29 and awaiting his verdict (bridge roof corrected the same day). Areas and pitch are NOT assigned yet: the measured report totals about 4,481 sq ft across 15 facets, but this drawing is an 11-section construction-shape drawing, so do not copy those numbers onto these polygons until Fadi approves the split.",
+ "buildings": [
+  "main house",
+  "garage",
+  "bridge roof between house and garage"
+ ],
+ "sections": [
+  {
+   "id": "sec1_northwest",
+   "label": "Main roof \u2014 northwest section",
+   "status": "approved",
+   "polygon_xy": [
+    [
+     219,
+     379
+    ],
+    [
+     373,
+     377
+    ],
+    [
+     375,
+     567
+    ],
+    [
+     225,
+     568
+    ]
+   ],
+   "area_sqft": null,
+   "pitch": null,
+   "notes": "Approved by Fadi 2026-11-29 (yellow-line check)."
+  },
+  {
+   "id": "sec2_dormer",
+   "label": "Main roof \u2014 dormer (west cheek: vertical drop, then diagonal to tip)",
+   "status": "approved",
+   "polygon_xy": [
+    [
+     373,
+     466
+    ],
+    [
+     591,
+     454
+    ],
+    [
+     493,
+     650
+    ],
+    [
+     383,
+     552
+    ]
+   ],
+   "area_sqft": null,
+   "pitch": null,
+   "notes": "Approved by Fadi 2026-11-29 (yellow-line check)."
+  },
+  {
+   "id": "sec3_north_east",
+   "label": "Main roof \u2014 north-east section",
+   "status": "approved",
+   "polygon_xy": [
+    [
+     575,
+     487
+    ],
+    [
+     711,
+     484
+    ],
+    [
+     707,
+     640
+    ],
+    [
+     493,
+     650
+    ]
+   ],
+   "area_sqft": null,
+   "pitch": null,
+   "notes": "Approved by Fadi 2026-11-29 (yellow-line check)."
+  },
+  {
+   "id": "sec4_midwest_slope",
+   "label": "Main roof \u2014 middle-west slope",
+   "status": "draft",
+   "polygon_xy": [
+    [
+     225,
+     568
+    ],
+    [
+     375,
+     567
+    ],
+    [
+     383,
+     552
+    ],
+    [
+     493,
+     650
+    ],
+    [
+     290,
+     652
+    ]
+   ],
+   "area_sqft": null,
+   "pitch": null,
+   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict."
+  },
+  {
+   "id": "sec5_west_face",
+   "label": "Main roof \u2014 west face",
+   "status": "draft",
+   "polygon_xy": [
+    [
+     225,
+     568
+    ],
+    [
+     290,
+     652
+    ],
+    [
+     218,
+     912
+    ]
+   ],
+   "area_sqft": null,
+   "pitch": null,
+   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict."
+  },
+  {
+   "id": "sec6_south_face",
+   "label": "Main roof \u2014 south face, one big section; no invented lines (photo shows one plain slope)",
+   "status": "draft",
+   "polygon_xy": [
+    [
+     290,
+     652
+    ],
+    [
+     493,
+     650
+    ],
+    [
+     707,
+     640
+    ],
+    [
+     703,
+     912
+    ],
+    [
+     218,
+     912
+    ]
+   ],
+   "area_sqft": null,
+   "pitch": null,
+   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict."
+  },
+  {
+   "id": "sec7_garage_west",
+   "label": "Garage \u2014 west face",
+   "status": "draft",
+   "polygon_xy": [
+    [
+     788,
+     445
+    ],
+    [
+     924,
+     581
+    ],
+    [
+     924,
+     732
+    ],
+    [
+     800,
+     868
+    ]
+   ],
+   "area_sqft": null,
+   "pitch": null,
+   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict."
+  },
+  {
+   "id": "sec8_garage_south",
+   "label": "Garage \u2014 south face (triangle between the two hips)",
+   "status": "draft",
+   "polygon_xy": [
+    [
+     924,
+     732
+    ],
+    [
+     1060,
+     866
+    ],
+    [
+     800,
+     868
+    ]
+   ],
+   "area_sqft": null,
+   "pitch": null,
+   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict."
+  },
+  {
+   "id": "sec9_garage_north",
+   "label": "Garage \u2014 north face",
+   "status": "draft",
+   "polygon_xy": [
+    [
+     788,
+     445
+    ],
+    [
+     1058,
+     452
+    ],
+    [
+     924,
+     581
+    ]
+   ],
+   "area_sqft": null,
+   "pitch": null,
+   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict."
+  },
+  {
+   "id": "sec10_garage_east",
+   "label": "Garage \u2014 east face",
+   "status": "draft",
+   "polygon_xy": [
+    [
+     924,
+     581
+    ],
+    [
+     1058,
+     452
+    ],
+    [
+     1060,
+     866
+    ],
+    [
+     924,
+     732
+    ]
+   ],
+   "area_sqft": null,
+   "pitch": null,
+   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict."
+  },
+  {
+   "id": "sec11_bridge",
+   "label": "Bridge roof between house and garage, on the roof-coloured patch below the shadow band",
+   "status": "draft",
+   "polygon_xy": [
+    [
+     711,
+     586
+    ],
+    [
+     790,
+     586
+    ],
+    [
+     790,
+     647
+    ],
+    [
+     711,
+     647
+    ]
+   ],
+   "area_sqft": null,
+   "pitch": null,
+   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict."
+  }
+ ],
+ "rules_applied": [
+  "Boundaries sit on the outer edge of each face.",
+  "A roof section must match the current roof's colour.",
+  "Garage ridge set by the half-short-side rule learned from the roof-top dataset (ridge ends ~half the short side in from each end).",
+  "South face drawn as one section: no invented lines where the photo shows one plain slope.",
+  "Every drawing checked against the photo before showing."
+ ],
+ "meters_per_pixel": 0.0322,
+ "source": "Drawn section by section with Fadi, 2026-11-25 to 2026-11-29, on the cleared satellite photo. Geometry source: /home/hatch/workspace/roof-preview/sec_progress.json (2026-11-29T21:10Z).",
+ "scale_method": "Two methods agree: (1) QuickMeasure facet slope areas x cos(pitch) = plan area (~3,836 sq ft) over the drawn sections' pixel area; (2) zoom-21 Web Mercator at latitude 30.34 = 0.0644 m/px, halved because the photo is a scale-2 static map image.",
+ "scale_uncertainty": 0.05
+}

@@ -1,0 +1,16 @@
+{
+  "sample_id": "000-template",
+  "address": null,
+  "photo_file": "photo.png",
+  "overlay_file": "overlay.png",
+  "image_width": null,
+  "image_height": null,
+  "coordinate_system": "Pixel coordinates on photo.png, origin top-left, x right, y down.",
+  "status": "draft",
+  "status_note": "Fill in after Fadi approves the drawing.",
+  "buildings": [],
+  "sections": [],
+  "rules_applied": [],
+  "meters_per_pixel": null,
+  "source": null
+}

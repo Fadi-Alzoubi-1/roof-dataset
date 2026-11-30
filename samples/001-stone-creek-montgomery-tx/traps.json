@@ -1,0 +1,80 @@
+{
+ "sample_id": "001-stone-creek-montgomery-tx",
+ "note": "NOT-roof areas that look like roof in this photo. These are where the drawing went wrong before Fadi corrected it \u2014 label them so an agent learns the traps, not just the roof.",
+ "traps": [
+  {
+   "id": "trap-sidewalk-bright-rectangle",
+   "label": "Sidewalk \u2014 bright rectangle between house and garage",
+   "polygon_xy": [
+    [
+     716,
+     484
+    ],
+    [
+     790,
+     485
+    ],
+    [
+     790,
+     580
+    ],
+    [
+     716,
+     578
+    ]
+   ],
+   "evidence": "Measured brightness 220; no part of the roof is anywhere near that bright. First drawn as the bridge roof on 2026-11-29, corrected by Fadi the same day: 'this is side walk the roof usally is the same color of the current roof'."
+  },
+  {
+   "id": "trap-ground-strip",
+   "label": "Ground \u2014 pale concrete strip between house and garage",
+   "polygon_xy": [
+    [
+     711,
+     484
+    ],
+    [
+     782,
+     470
+    ],
+    [
+     800,
+     868
+    ],
+    [
+     697,
+     872
+    ],
+    [
+     707,
+     640
+    ]
+   ],
+   "polygon_accuracy": "approximate \u2014 as drawn for the removed Section 4 on 2026-11-29 (snap shifts up to 6 px may apply)",
+   "evidence": "Drawn as Section 4, then removed at Fadi's word on 2026-11-29: same pale tone as the driveway, dark green bush/vegetation at its lower end, dark band is the buildings' shadow on the ground."
+  },
+  {
+   "id": "trap-shadow-band",
+   "label": "Shadow band across the bridge area / ground strip",
+   "polygon_xy": [
+    [
+     728,
+     560
+    ],
+    [
+     792,
+     560
+    ],
+    [
+     792,
+     584
+    ],
+    [
+     728,
+     582
+    ]
+   ],
+   "evidence": "Dark band is the bridge roof's shadow falling on the sidewalk, not a section split. Do not draw a line there."
+  }
+ ]
+}
