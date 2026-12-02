@@ -35,6 +35,7 @@ references/
   areas-diagram-example.png   the target style for areas.png (a real report page)
 tools/validate_dataset.py     checks every sample against this spec
 tools/render_areas.py         renders areas.png from sections.json areas
+tools/measure_sample.py       computes plan areas, edge lengths and suggested areas into sections.json
 examples/load_sample.py       loads a sample, prints areas, redraws it (start here to consume the format)
 ```
 
@@ -75,7 +76,9 @@ Two measurements ARE computed from the drawing itself, and say so in the
 file's `measurements_method`: `plan_area_sqft` (the flat projection of the
 polygon, from `meters_per_pixel`) and `edge_lengths_ft` (one length per
 polygon edge, in order). They carry the scale's uncertainty. Slope area is
-never derived by assuming a pitch.
+never derived by assuming a pitch. Both are computed by
+`tools/measure_sample.py` — run it on a sample instead of editing numbers
+by hand.
 
 ## traps.json format
 
@@ -155,7 +158,9 @@ from the standard formula), a waste percentage pulled from the waste-factor
 standards for the roof's complexity class — never hardcoded — and the
 suggested total with waste. Suggested numbers are estimates for ordering
 material; measured `area_sqft` / `pitch` stay null, and the block states its
-own basis and how it compares to ground truth. Rendered as
+own basis and how it compares to ground truth. Computed by
+`tools/measure_sample.py --pitch <predominant> --waste-factors <standards
+file> --waste-class <class>`. Rendered as
 `areas_suggested.png` via `tools/render_areas.py --suggested`, with the
 assumption printed on the image.
 
