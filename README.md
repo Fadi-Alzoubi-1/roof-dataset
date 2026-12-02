@@ -30,7 +30,11 @@ samples/001-stone-creek-montgomery-tx/
   ground_truth.json           independent measured totals to check against (see format below)
   mask.png                    binary mask: white = roof, black = not roof
   overlay.png                 photo + drawn section lines, for human checking
+  areas.png                   report-style areas diagram (only once areas are measured - see below)
+references/
+  areas-diagram-example.png   the target style for areas.png (a real report page)
 tools/validate_dataset.py     checks every sample against this spec
+tools/render_areas.py         renders areas.png from sections.json areas
 examples/load_sample.py       loads a sample, prints areas, redraws it (start here to consume the format)
 ```
 
@@ -122,6 +126,15 @@ The pitch breakdown must sum to `roof_area_sqft` (the validator checks this).
 The plan-area check is the proof the totals and the sample's scale agree: the
 report's slope areas reduced by their pitches must equal the plan area the
 loader computes from the drawn polygons.
+
+## Areas diagram
+
+Every sample whose sections carry measured areas also gets an `areas.png`:
+the report-style diagram in `references/areas-diagram-example.png` — clean
+outline on white, the square feet on each section, a Total Roof Area box.
+Generate it with `python3 tools/render_areas.py samples/<sample-id>`; the
+tool draws only sections whose `area_sqft` is set and refuses to render
+estimates, so a sample without measured areas has no `areas.png` yet.
 
 ## Scale
 
