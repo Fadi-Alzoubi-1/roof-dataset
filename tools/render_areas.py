@@ -4,16 +4,20 @@ references/areas-diagram-example.png: clean outline on white, the square
 feet on each section, and a Total Roof Area box.
 
 Usage:
-    python3 tools/render_areas.py SAMPLE_DIR [--out FILE.png] [--stamp TEXT]
+    python3 tools/render_areas.py SAMPLE_DIR [--out FILE.png] [--stamp TEXT] [--plan]
 
 Only sections whose area_sqft is set in sections.json are drawn - this tool
-never invents an area. If no section has a measured area yet, it says so and
-writes nothing. --stamp prints a large notice across the diagram (use it for
-previews that must not be mistaken for measured output).
+never invents an area. With --plan it instead draws plan_area_sqft (the flat
+projection, computed from the drawing and the sample's scale) and labels the
+diagram as plan area, with every edge length in feet along its edge. If no
+section has the chosen area yet, it says so and writes nothing.
+--stamp prints a large notice across the top (use it for previews that must
+not be mistaken for measured output).
 Requires Pillow (pip install pillow).
 """
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -41,13 +45,16 @@ def main():
     ap.add_argument("sample")
     ap.add_argument("--out")
     ap.add_argument("--stamp")
+    ap.add_argument("--plan", action="store_true",
+                    help="draw plan_area_sqft + edge lengths instead of slope areas")
     args = ap.parse_args()
 
     d = Path(args.sample)
     sdata = json.loads((d / "sections.json").read_text())
-    secs = [s for s in sdata["sections"] if s.get("area_sqft")]
+    field = "plan_area_sqft" if args.plan else "area_sqft"
+    secs = [s for s in sdata["sections"] if s.get(field)]
     if not secs:
-        print(f"{sdata['sample_id']}: no section has a measured area_sqft yet - "
+        print(f"{sdata['sample_id']}: no section has a measured {field} yet - "
               "nothing to render. Areas are never invented.")
         return 2
 
@@ -68,13 +75,40 @@ def main():
         poly = [T(p) for p in s["polygon_xy"]]
         dr.polygon(poly, fill=FILL)
         dr.line(poly + [poly[0]], fill=RED, width=3)
-        total += s["area_sqft"]
+        total += s[field]
+
+    if args.plan:
+        # edge length labels, rotated along each edge, each shared edge once
+        seen = set()
+        ef = font(FONT_BOLD, 13)
+        for s in secs:
+            poly = [T(p) for p in s["polygon_xy"]]
+            lengths = s.get("edge_lengths_ft") or []
+            for i, (a, b) in enumerate(zip(poly, poly[1:] + poly[:1])):
+                key = frozenset([(round(a[0]), round(a[1])), (round(b[0]), round(b[1]))])
+                if key in seen or i >= len(lengths) or lengths[i] < 2.5:
+                    continue
+                seen.add(key)
+                label = f"{lengths[i]:.1f} ft"
+                tile = Image.new("RGBA", (90, 24), (0, 0, 0, 0))
+                td = ImageDraw.Draw(tile)
+                td.text((45, 12), label, fill=(20, 20, 20), font=ef,
+                        anchor="mm", stroke_width=3, stroke_fill=(255, 255, 255))
+                ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+                if ang > 90:
+                    ang -= 180
+                elif ang < -90:
+                    ang += 180
+                tile = tile.rotate(-ang, expand=True, resample=Image.BICUBIC)
+                mxp = (a[0] + b[0]) / 2; myp = (a[1] + b[1]) / 2
+                img.paste(tile, (int(mxp - tile.size[0] / 2), int(myp - tile.size[1] / 2)), tile)
+
     for s in secs:  # labels second, so they sit on top
         poly = [T(p) for p in s["polygon_xy"]]
         xs = [p[0] for p in poly]; ys = [p[1] for p in poly]
         bw = max(xs) - min(xs)
         cx, cy = T(centroid(s["polygon_xy"]))
-        label = f"{s['area_sqft']:,.1f} ft²"
+        label = f"{s[field]:,.1f} ft²"
         size = 22
         while size > 12:
             f = font(FONT_BOLD, size)
@@ -91,10 +125,17 @@ def main():
     bw, bh = 300, 84
     x1, y1 = W - bw - 30, H - bh - 24
     dr.rectangle([x1, y1, x1 + bw, y1 + bh], outline=RED, width=3)
-    dr.text((x1 + 18, y1 + 10), "Total Roof Area", fill=(60, 60, 60),
-            font=font(FONT_PLAIN, 18))
+    dr.text((x1 + 18, y1 + 10), "Total Plan Area" if args.plan else "Total Roof Area",
+            fill=(60, 60, 60), font=font(FONT_PLAIN, 18))
     dr.text((x1 + 18, y1 + 36), f"{total:,.0f} ft²", fill=(20, 20, 20),
             font=font(FONT_BOLD, 30))
+
+    if args.plan:
+        note = "PLAN AREA (FLAT) - MEASURED FROM DRAWING, +/-5%"
+        f = font(FONT_BOLD, 20)
+        box = dr.textbbox((0, 0), note, font=f)
+        note_y = H - 30 if args.stamp else 10
+        dr.text(((W - (box[2] - box[0])) / 2, note_y), note, fill=(90, 90, 90), font=f)
 
     if args.stamp:
         f = font(FONT_BOLD, 34)

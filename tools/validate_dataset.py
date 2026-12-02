@@ -34,6 +34,12 @@ for s in samples:
         for x, y in poly:
             if not (0 <= x <= W and 0 <= y <= H):
                 errors.append(f"{sid}/{sec['id']}: point {(x, y)} outside image")
+        pa = sec.get("plan_area_sqft")
+        if pa is not None and not (isinstance(pa, (int, float)) and pa > 0):
+            errors.append(f"{sid}/{sec['id']}: plan_area_sqft must be a positive number")
+        el = sec.get("edge_lengths_ft")
+        if el is not None and len(el) != len(poly):
+            errors.append(f"{sid}/{sec['id']}: edge_lengths_ft has {len(el)} entries for {len(poly)} polygon points")
     traps = json.loads((d / "traps.json").read_text())["traps"]
     for t in traps:
         if len(t["polygon_xy"]) < 3:

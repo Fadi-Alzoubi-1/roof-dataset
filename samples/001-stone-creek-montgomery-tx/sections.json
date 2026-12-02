@@ -38,7 +38,14 @@
    ],
    "area_sqft": null,
    "pitch": null,
-   "notes": "Approved by Fadi 2026-11-29 (yellow-line check)."
+   "notes": "Approved by Fadi 2026-11-29 (yellow-line check).",
+   "plan_area_sqft": 321.5,
+   "edge_lengths_ft": [
+    16.3,
+    20.1,
+    15.8,
+    20.0
+   ]
   },
   {
    "id": "sec2_dormer",
@@ -64,7 +71,14 @@
    ],
    "area_sqft": null,
    "pitch": null,
-   "notes": "Approved by Fadi 2026-11-29 (yellow-line check)."
+   "notes": "Approved by Fadi 2026-11-29 (yellow-line check).",
+   "plan_area_sqft": 279.2,
+   "edge_lengths_ft": [
+    23.1,
+    23.2,
+    15.6,
+    9.1
+   ]
   },
   {
    "id": "sec3_north_east",
@@ -90,7 +104,14 @@
    ],
    "area_sqft": null,
    "pitch": null,
-   "notes": "Approved by Fadi 2026-11-29 (yellow-line check)."
+   "notes": "Approved by Fadi 2026-11-29 (yellow-line check).",
+   "plan_area_sqft": 308.4,
+   "edge_lengths_ft": [
+    14.4,
+    16.5,
+    22.6,
+    19.3
+   ]
   },
   {
    "id": "sec4_midwest_slope",
@@ -120,7 +141,15 @@
    ],
    "area_sqft": null,
    "pitch": null,
-   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict."
+   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict.",
+   "plan_area_sqft": 179.6,
+   "edge_lengths_ft": [
+    15.8,
+    1.8,
+    15.6,
+    21.4,
+    11.2
+   ]
   },
   {
    "id": "sec5_west_face",
@@ -142,7 +171,13 @@
    ],
    "area_sqft": null,
    "pitch": null,
-   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict."
+   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict.",
+   "plan_area_sqft": 128.1,
+   "edge_lengths_ft": [
+    11.2,
+    28.5,
+    36.3
+   ]
   },
   {
    "id": "sec6_south_face",
@@ -172,7 +207,15 @@
    ],
    "area_sqft": null,
    "pitch": null,
-   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict."
+   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict.",
+   "plan_area_sqft": 1327.4,
+   "edge_lengths_ft": [
+    21.4,
+    22.6,
+    28.7,
+    51.2,
+    28.5
+   ]
   },
   {
    "id": "sec7_garage_west",
@@ -198,7 +241,14 @@
    ],
    "area_sqft": null,
    "pitch": null,
-   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict."
+   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict.",
+   "plan_area_sqft": 416.4,
+   "edge_lengths_ft": [
+    20.3,
+    16.0,
+    19.4,
+    44.7
+   ]
   },
   {
    "id": "sec8_garage_south",
@@ -220,7 +270,13 @@
    ],
    "area_sqft": null,
    "pitch": null,
-   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict."
+   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict.",
+   "plan_area_sqft": 195.9,
+   "edge_lengths_ft": [
+    20.2,
+    27.5,
+    19.4
+   ]
   },
   {
    "id": "sec9_garage_north",
@@ -242,7 +298,13 @@
    ],
    "area_sqft": null,
    "pitch": null,
-   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict."
+   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict.",
+   "plan_area_sqft": 199.6,
+   "edge_lengths_ft": [
+    28.5,
+    19.6,
+    20.3
+   ]
   },
   {
    "id": "sec10_garage_east",
@@ -268,7 +330,14 @@
    ],
    "area_sqft": null,
    "pitch": null,
-   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict."
+   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict.",
+   "plan_area_sqft": 425.6,
+   "edge_lengths_ft": [
+    19.6,
+    43.7,
+    20.2,
+    16.0
+   ]
   },
   {
    "id": "sec11_bridge",
@@ -294,7 +363,14 @@
    ],
    "area_sqft": null,
    "pitch": null,
-   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict."
+   "notes": "Drawn 2026-11-29, awaiting Fadi's verdict.",
+   "plan_area_sqft": 53.8,
+   "edge_lengths_ft": [
+    8.3,
+    6.4,
+    8.3,
+    6.4
+   ]
   }
  ],
  "rules_applied": [
@@ -307,5 +383,6 @@
  "meters_per_pixel": 0.0322,
  "source": "Drawn section by section with Fadi, 2026-11-25 to 2026-11-29, on the cleared satellite photo. Geometry source: /home/hatch/workspace/roof-preview/sec_progress.json (2026-11-29T21:10Z).",
  "scale_method": "Two methods agree: (1) QuickMeasure facet slope areas x cos(pitch) = plan area (~3,836 sq ft) over the drawn sections' pixel area; (2) zoom-21 Web Mercator at latitude 30.34 = 0.0644 m/px, halved because the photo is a scale-2 static map image.",
- "scale_uncertainty": 0.05
+ "scale_uncertainty": 0.05,
+ "measurements_method": "plan_area_sqft and edge_lengths_ft are computed from the drawn polygons and meters_per_pixel (0.0322, uncertainty +/-5% - see scale_method). Plan area is the flat projection. area_sqft (slope area) stays null until a pitch is measured for that section; it is never derived by assuming a pitch."
 }

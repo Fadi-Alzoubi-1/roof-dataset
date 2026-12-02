@@ -63,12 +63,19 @@ One file per sample carrying the metadata and every section:
       "status": "draft",
       "polygon_xy": [[788,445],[924,581],[924,732],[800,868]],
       "area_sqft": null, "pitch": null,
+      "plan_area_sqft": 416.4, "edge_lengths_ft": [20.3, 16.0, 19.4, 44.7],
       "notes": "Ridge corrected by the half-short-side rule, 2026-11-29." } ] }
 ```
 
 Section `status` is per-section and honest: `approved` only when the reviewer
 approved that section, otherwise `draft`. `area_sqft` and `pitch` stay null
 until they are measured — never invent them.
+
+Two measurements ARE computed from the drawing itself, and say so in the
+file's `measurements_method`: `plan_area_sqft` (the flat projection of the
+polygon, from `meters_per_pixel`) and `edge_lengths_ft` (one length per
+polygon edge, in order). They carry the scale's uncertainty. Slope area is
+never derived by assuming a pitch.
 
 ## traps.json format
 
@@ -134,7 +141,10 @@ the report-style diagram in `references/areas-diagram-example.png` — clean
 outline on white, the square feet on each section, a Total Roof Area box.
 Generate it with `python3 tools/render_areas.py samples/<sample-id>`; the
 tool draws only sections whose `area_sqft` is set and refuses to render
-estimates, so a sample without measured areas has no `areas.png` yet.
+estimates, so a sample without measured areas has no slope-area diagram.
+With `--plan` it renders the plan-area version instead — plan sq ft on each
+section plus every edge length in feet — and the image itself is labeled
+"PLAN AREA (FLAT) — MEASURED FROM DRAWING", so the two can never be confused.
 
 ## Scale
 
