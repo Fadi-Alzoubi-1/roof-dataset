@@ -27,6 +27,7 @@ samples/001-stone-creek-montgomery-tx/
   sections.json               all sections + sample metadata (see format below)
   traps.json                  labeled NON-roof polygons, with the evidence for each
   corrections.json            drawing mistakes: before/after polygons + the lesson
+  ground_truth.json           independent measured totals to check against (see format below)
   mask.png                    binary mask: white = roof, black = not roof
   overlay.png                 photo + drawn section lines, for human checking
 tools/validate_dataset.py     checks every sample against this spec
@@ -98,6 +99,29 @@ a mistake-and-fix than from a perfect drawing.
 `before` / `after` map a section number (or a free label for something that
 was never a section) to a polygon in the same pixel coordinates. An `after`
 value of `null` means the drawing was removed and not replaced.
+
+## ground_truth.json format
+
+Ground truth is the independent measurement a sample is checked against —
+for Stone Creek, the GAF QuickMeasure report for the house. It records totals
+only, never per-section numbers, because the report's facet split (15 facets)
+does not match the drawing's section split (11 sections):
+
+```json
+{ "sample_id": "001-stone-creek-montgomery-tx",
+  "source": "GAF QuickMeasure report, 2026-10-30, prepared for Rewy LLC",
+  "roof_area_sqft": 4482, "facet_count": 15, "predominant_pitch": "8/12",
+  "pitch_breakdown_sqft": [ {"pitch": "8/12", "area_sqft": 3490, "percent": 78} ],
+  "lengths_ft": { "ridges_hips": 164, "valleys": 112, "rakes": 231, "eaves": 190 },
+  "checks": { "plan_area_from_pitch_breakdown_sqft": 3835.4,
+              "plan_area_note": "Slope area x cos(pitch), summed — must match the loader's plan-area total." },
+  "not_included": { "per_facet_areas": "why they were left out rather than guessed" } }
+```
+
+The pitch breakdown must sum to `roof_area_sqft` (the validator checks this).
+The plan-area check is the proof the totals and the sample's scale agree: the
+report's slope areas reduced by their pitches must equal the plan area the
+loader computes from the drawn polygons.
 
 ## Scale
 

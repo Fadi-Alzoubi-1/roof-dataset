@@ -61,6 +61,15 @@ for s in samples:
                         if not (0 <= x <= W and 0 <= y <= H):
                             errors.append(f"{sid}/{c['id']}: {side} point {(x, y)} for {label} outside image")
         print(f"{sid}: {len(corrs)} corrections")
+    gfile = d / "ground_truth.json"
+    if gfile.exists():
+        gdata = json.loads(gfile.read_text())
+        if gdata.get("sample_id") != sid:
+            errors.append(f"{sid}: ground_truth.json sample_id mismatch")
+        pb = gdata.get("pitch_breakdown_sqft", [])
+        if pb and sum(x["area_sqft"] for x in pb) != gdata.get("roof_area_sqft"):
+            errors.append(f"{sid}: ground_truth pitch breakdown does not sum to roof_area_sqft")
+        print(f"{sid}: ground truth {gdata.get('roof_area_sqft')} sq ft, {gdata.get('facet_count')} facets")
 
 if errors:
     print("\nERRORS:")
