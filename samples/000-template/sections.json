@@ -13,5 +13,6 @@
  "rules_applied": [],
  "meters_per_pixel": null,
  "source": null,
- "measurements_method": null
+ "measurements_method": null,
+ "suggested": null
 }

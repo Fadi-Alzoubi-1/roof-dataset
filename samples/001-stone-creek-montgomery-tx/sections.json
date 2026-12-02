@@ -45,7 +45,9 @@
     20.1,
     15.8,
     20.0
-   ]
+   ],
+   "suggested_pitch": "8/12",
+   "suggested_area_sqft": 386.4
   },
   {
    "id": "sec2_dormer",
@@ -78,7 +80,9 @@
     23.2,
     15.6,
     9.1
-   ]
+   ],
+   "suggested_pitch": "8/12",
+   "suggested_area_sqft": 335.6
   },
   {
    "id": "sec3_north_east",
@@ -111,7 +115,9 @@
     16.5,
     22.6,
     19.3
-   ]
+   ],
+   "suggested_pitch": "8/12",
+   "suggested_area_sqft": 370.7
   },
   {
    "id": "sec4_midwest_slope",
@@ -149,7 +155,9 @@
     15.6,
     21.4,
     11.2
-   ]
+   ],
+   "suggested_pitch": "8/12",
+   "suggested_area_sqft": 215.9
   },
   {
    "id": "sec5_west_face",
@@ -177,7 +185,9 @@
     11.2,
     28.5,
     36.3
-   ]
+   ],
+   "suggested_pitch": "8/12",
+   "suggested_area_sqft": 154.0
   },
   {
    "id": "sec6_south_face",
@@ -215,7 +225,9 @@
     28.7,
     51.2,
     28.5
-   ]
+   ],
+   "suggested_pitch": "8/12",
+   "suggested_area_sqft": 1595.3
   },
   {
    "id": "sec7_garage_west",
@@ -248,7 +260,9 @@
     16.0,
     19.4,
     44.7
-   ]
+   ],
+   "suggested_pitch": "8/12",
+   "suggested_area_sqft": 500.5
   },
   {
    "id": "sec8_garage_south",
@@ -276,7 +290,9 @@
     20.2,
     27.5,
     19.4
-   ]
+   ],
+   "suggested_pitch": "8/12",
+   "suggested_area_sqft": 235.4
   },
   {
    "id": "sec9_garage_north",
@@ -304,7 +320,9 @@
     28.5,
     19.6,
     20.3
-   ]
+   ],
+   "suggested_pitch": "8/12",
+   "suggested_area_sqft": 239.9
   },
   {
    "id": "sec10_garage_east",
@@ -337,7 +355,9 @@
     43.7,
     20.2,
     16.0
-   ]
+   ],
+   "suggested_pitch": "8/12",
+   "suggested_area_sqft": 511.5
   },
   {
    "id": "sec11_bridge",
@@ -370,7 +390,9 @@
     6.4,
     8.3,
     6.4
-   ]
+   ],
+   "suggested_pitch": "8/12",
+   "suggested_area_sqft": 64.7
   }
  ],
  "rules_applied": [
@@ -384,5 +406,15 @@
  "source": "Drawn section by section with Fadi, 2026-11-25 to 2026-11-29, on the cleared satellite photo. Geometry source: /home/hatch/workspace/roof-preview/sec_progress.json (2026-11-29T21:10Z).",
  "scale_method": "Two methods agree: (1) QuickMeasure facet slope areas x cos(pitch) = plan area (~3,836 sq ft) over the drawn sections' pixel area; (2) zoom-21 Web Mercator at latitude 30.34 = 0.0644 m/px, halved because the photo is a scale-2 static map image.",
  "scale_uncertainty": 0.05,
- "measurements_method": "plan_area_sqft and edge_lengths_ft are computed from the drawn polygons and meters_per_pixel (0.0322, uncertainty +/-5% - see scale_method). Plan area is the flat projection. area_sqft (slope area) stays null until a pitch is measured for that section; it is never derived by assuming a pitch."
+ "measurements_method": "plan_area_sqft and edge_lengths_ft are computed from the drawn polygons and meters_per_pixel (0.0322, uncertainty +/-5% - see scale_method). Plan area is the flat projection. area_sqft (slope area) stays null until a pitch is measured for that section; it is never derived by assuming a pitch.",
+ "suggested": {
+  "pitch_applied_to_all_sections": "8/12",
+  "pitch_basis": "Predominant pitch in the GAF QuickMeasure report (3,490 of 4,482 sq ft at 8/12). The report's per-facet pitches do not map onto this drawing's 11 sections, so at the owner's direction every section carries the predominant pitch. Suggested areas are estimates, not measurements: suggested_area_sqft = plan_area_sqft x slope multiplier M = sqrt(1 + (8/12)^2) = 1.2019 (standards/formulas.md). Measured pitch/area_sqft stay null.",
+  "waste_percent": 15,
+  "waste_basis": "standards/waste_factors.json, class complex_cut_up = 0.15 (cross-gables, dormers, two buildings, 112 ft of valleys). Pulled from the standards file, never hardcoded.",
+  "slope_area_total_sqft": 4609.9,
+  "suggested_total_with_waste_sqft": 5301.4,
+  "ground_truth_total_sqft": 4482,
+  "note": "The suggested slope total runs about 3% above ground truth because the real roof mixes pitches (18% at 4/12) while the suggestion applies 8/12 throughout. Order material from the suggested total with waste; check measurements against ground truth."
+ }
 }

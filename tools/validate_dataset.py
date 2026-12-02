@@ -40,6 +40,19 @@ for s in samples:
         el = sec.get("edge_lengths_ft")
         if el is not None and len(el) != len(poly):
             errors.append(f"{sid}/{sec['id']}: edge_lengths_ft has {len(el)} entries for {len(poly)} polygon points")
+        sa = sec.get("suggested_area_sqft")
+        if sa is not None and not (isinstance(sa, (int, float)) and sa > 0):
+            errors.append(f"{sid}/{sec['id']}: suggested_area_sqft must be a positive number")
+    sg = data.get("suggested")
+    if sg:
+        ssum = sum(x["suggested_area_sqft"] for x in secs if x.get("suggested_area_sqft"))
+        if abs(ssum - sg["slope_area_total_sqft"]) > 0.6:
+            errors.append(f"{sid}: suggested areas sum {ssum:.1f} != slope_area_total_sqft {sg['slope_area_total_sqft']}")
+        expect = sg["slope_area_total_sqft"] * (1 + sg["waste_percent"] / 100)
+        if abs(expect - sg["suggested_total_with_waste_sqft"]) > 1.5:
+            errors.append(f"{sid}: suggested total with waste {sg['suggested_total_with_waste_sqft']} != {expect:.1f}")
+        print(f"{sid}: suggested total {sg['slope_area_total_sqft']} sq ft @ {sg['pitch_applied_to_all_sections']}, "
+              f"+{sg['waste_percent']}% waste = {sg['suggested_total_with_waste_sqft']} sq ft")
     traps = json.loads((d / "traps.json").read_text())["traps"]
     for t in traps:
         if len(t["polygon_xy"]) < 3:

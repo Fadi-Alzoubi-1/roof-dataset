@@ -47,11 +47,18 @@ def main():
     ap.add_argument("--stamp")
     ap.add_argument("--plan", action="store_true",
                     help="draw plan_area_sqft + edge lengths instead of slope areas")
+    ap.add_argument("--suggested", action="store_true",
+                    help="draw suggested_area_sqft with pitch labels, suggested total and waste box")
     args = ap.parse_args()
 
     d = Path(args.sample)
     sdata = json.loads((d / "sections.json").read_text())
-    field = "plan_area_sqft" if args.plan else "area_sqft"
+    if args.suggested:
+        field = "suggested_area_sqft"
+    elif args.plan:
+        field = "plan_area_sqft"
+    else:
+        field = "area_sqft"
     secs = [s for s in sdata["sections"] if s.get(field)]
     if not secs:
         print(f"{sdata['sample_id']}: no section has a measured {field} yet - "
@@ -63,7 +70,7 @@ def main():
     miny = min(p[1] for p in pts); maxy = max(p[1] for p in pts)
     mx, my = 60, 60
     W = int(maxx - minx) + 2 * mx
-    H = int(maxy - miny) + 2 * my + 90  # room for the total box
+    H = int(maxy - miny) + 2 * my + (200 if args.suggested else 90)  # room for the total box(es)
     img = Image.new("RGB", (W, H), (255, 255, 255))
     dr = ImageDraw.Draw(img)
 
@@ -77,7 +84,7 @@ def main():
         dr.line(poly + [poly[0]], fill=RED, width=3)
         total += s[field]
 
-    if args.plan:
+    if args.plan or args.suggested:
         # edge length labels, rotated along each edge, each shared edge once
         seen = set()
         ef = font(FONT_BOLD, 13)
@@ -120,15 +127,38 @@ def main():
         box = dr.textbbox((0, 0), label, font=f)
         dr.text((cx - (box[2] - box[0]) / 2, cy - (box[3] - box[1]) / 2),
                 label, fill=RED, font=f, stroke_width=3, stroke_fill=(255, 255, 255))
+        if args.suggested and s.get("suggested_pitch"):
+            pf = font(FONT_BOLD, 14)
+            pl = s["suggested_pitch"]
+            pb = dr.textbbox((0, 0), pl, font=pf)
+            dr.text((cx - (pb[2] - pb[0]) / 2, cy + (box[3] - box[1]) / 2 + 4),
+                    pl, fill=(70, 70, 70), font=pf, stroke_width=3,
+                    stroke_fill=(255, 255, 255))
 
     # total box, bottom right
     bw, bh = 300, 84
     x1, y1 = W - bw - 30, H - bh - 24
+    title = ("Total Plan Area" if args.plan else
+             "Suggested Total Area" if args.suggested else "Total Roof Area")
     dr.rectangle([x1, y1, x1 + bw, y1 + bh], outline=RED, width=3)
-    dr.text((x1 + 18, y1 + 10), "Total Plan Area" if args.plan else "Total Roof Area",
+    dr.text((x1 + 18, y1 + 10), title,
             fill=(60, 60, 60), font=font(FONT_PLAIN, 18))
     dr.text((x1 + 18, y1 + 36), f"{total:,.0f} ft²", fill=(20, 20, 20),
             font=font(FONT_BOLD, 30))
+
+    if args.suggested and sdata.get("suggested"):
+        sg = sdata["suggested"]
+        wy = y1 - bh - 12
+        dr.rectangle([x1, wy, x1 + bw, wy + bh], outline=RED, width=3)
+        dr.text((x1 + 18, wy + 10), f"With {sg['waste_percent']}% waste material",
+                fill=(60, 60, 60), font=font(FONT_PLAIN, 18))
+        dr.text((x1 + 18, wy + 36), f"{sg['suggested_total_with_waste_sqft']:,.0f} ft²",
+                fill=(20, 20, 20), font=font(FONT_BOLD, 30))
+        hdr = (f"SUGGESTED AREAS - PITCH {sg['pitch_applied_to_all_sections']} "
+               f"(PREDOMINANT, ASSUMED FOR ALL SECTIONS)")
+        f = font(FONT_BOLD, 19)
+        box = dr.textbbox((0, 0), hdr, font=f)
+        dr.text(((W - (box[2] - box[0])) / 2, 10), hdr, fill=(90, 90, 90), font=f)
 
     if args.plan:
         note = "PLAN AREA (FLAT) - MEASURED FROM DRAWING, +/-5%"

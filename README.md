@@ -146,6 +146,19 @@ With `--plan` it renders the plan-area version instead — plan sq ft on each
 section plus every edge length in feet — and the image itself is labeled
 "PLAN AREA (FLAT) — MEASURED FROM DRAWING", so the two can never be confused.
 
+### Suggested areas (estimates, clearly labeled)
+
+At the owner's direction a sample may also carry a `suggested` block in
+sections.json: the report's predominant pitch applied to every section
+(`suggested_pitch`, `suggested_area_sqft = plan_area_sqft × slope multiplier`
+from the standard formula), a waste percentage pulled from the waste-factor
+standards for the roof's complexity class — never hardcoded — and the
+suggested total with waste. Suggested numbers are estimates for ordering
+material; measured `area_sqft` / `pitch` stay null, and the block states its
+own basis and how it compares to ground truth. Rendered as
+`areas_suggested.png` via `tools/render_areas.py --suggested`, with the
+assumption printed on the image.
+
 ## Scale
 
 `meters_per_pixel` plus `scale_method` and `scale_uncertainty` (0.05 = ±5%).
