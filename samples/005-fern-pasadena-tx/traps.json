@@ -1,0 +1,42 @@
+{
+  "sample_id": "005-fern-pasadena-tx",
+  "note": "Mark every NOT-roof area that could be mistaken for roof: sidewalk, driveway, ground, shadow.",
+  "traps": [
+    {
+      "id": "trap1_tree_se",
+      "label": "Big tree covers the southeast corner of the main roof",
+      "polygon_xy": [[700, 450], [820, 450], [820, 620], [700, 620]],
+      "note": "The tree canopy hides the main roof's southeast corner and the east edge below y~500. The south and east edges there follow the footprint, not a visible line."
+    },
+    {
+      "id": "trap2_tree_small_detached",
+      "label": "Big tree covers the small detached gable",
+      "polygon_xy": [[480, 160], [580, 160], [580, 250], [480, 250]],
+      "note": "Sections 9-10 (small detached gable) sit under this tree. Their outline is placed from the report diagram only and cannot be verified against the photo."
+    },
+    {
+      "id": "trap3_pergola",
+      "label": "White lattice pergola north of the main roof is NOT roof",
+      "polygon_xy": [[620, 345], [770, 345], [770, 395], [620, 395]],
+      "note": "The white slatted structure between the detached building and the main roof looks like a pale roof face but is an open pergola. Do not draw it as a section."
+    },
+    {
+      "id": "trap4_white_roof_east",
+      "label": "White metal roof east of the detached building is a different structure",
+      "polygon_xy": [[750, 210], [820, 210], [820, 280], [750, 280]],
+      "note": "The white roof at the east edge of the north area belongs to a neighbouring structure, not to this property's detached building."
+    },
+    {
+      "id": "trap5_neighbour_west",
+      "label": "Neighbour's brown hip roof at the west edge is NOT this roof",
+      "polygon_xy": [[190, 290], [430, 290], [430, 460], [190, 460]],
+      "note": "The brown hip roof with the tree over it at the left edge of the photo is the west neighbour's house. Do not include it in this sample's sections."
+    },
+    {
+      "id": "trap6_driveway_car",
+      "label": "Driveway and cars south of the main roof are NOT roof",
+      "polygon_xy": [[500, 580], [650, 580], [650, 740], [500, 740]],
+      "note": "The driveway, the black car and the dark car south of the main roof sit on the ground. The gable's base (sections 5) ends above them."
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+ "address": "Pasadena, TX (street address withheld for publication)",
+ "buildings": [
+  "main house (hip roof with a southwest gable)",
+  "detached building north of the house (gable roof)",
+  "small detached gable north-west of the house (under tree cover)"
+ ],
+ "coordinate_system": "Pixel coordinates on photo.png, origin top-left, x right, y down. Photo is the Google satellite photo at zoom 20 served by the app (1280x960), brightness/contrast enhanced for the roof.",
+ "image_height": 960,
+ "image_width": 1280,
+ "measurements_method": "plan_area_sqft and edge_lengths_ft are computed from the drawn polygons and meters_per_pixel (0.0649, uncertainty +/-5% - see scale_method). Plan area is the flat projection. area_sqft (slope area) stays null until a pitch is measured for that section; it is never derived by assuming a pitch.",
+ "meters_per_pixel": 0.0649,
+ "overlay_file": "overlay.png",
+ "photo_file": "photo.png",
+ "rules_applied": [
+  "Boundaries sit on the outer edge of each face, checked against the photo.",
+  "A roof section must match the current roof's colour.",
+  "Where the photo shows no line, geometry decides from the report diagram, then verify against the photo.",
+  "Every drawing checked against the photo before showing.",
+  "The ridge ends sit where the hip lines meet the ridge, grounded on the photo."
+ ],
+ "sample_id": "005-fern-pasadena-tx",
+ "sections": [
+  {
+   "area_sqft": null,
+   "id": "sec1_north_trapezoid",
+   "label": "Main roof - north trapezoid",
+   "notes": "North slope of the main hip. Ridge ends grounded on the photo; outline from the app footprint.",
+   "pitch": null,
+   "polygon_xy": [
+    [
+     512,
+     398
+    ],
+    [
+     772,
+     401
+    ],
+    [
+     701,
+     470
+    ],
+    [
+     578,
+     470
+    ]
+   ],
+   "status": "draft",
+   "plan_area_sqft": 612.3,
+   "edge_lengths_ft": [
+    55.4,
+    21.1,
+    26.2,
+    20.8
+   ],
+   "suggested_pitch": "5/12",
+   "suggested_area_sqft": 663.3
+  },
+  {
+   "area_sqft": null,
+   "id": "sec2_south_trapezoid",
+   "label": "Main roof - south trapezoid",
+   "notes": "South slope of the main hip. Southeast corner is under a big tree; the south edge follows the footprint.",
+   "pitch": null,
+   "polygon_xy": [
+    [
+     578,
+     470
+    ],
+    [
+     701,
+     470
+    ],
+    [
+     772,
+     553
+    ],
+    [
+     596,
+     554
+    ]
+   ],
+   "status": "draft",
+   "plan_area_sqft": 567.0,
+   "edge_lengths_ft": [
+    26.2,
+    23.3,
+    37.5,
+    18.3
+   ],
+   "suggested_pitch": "5/12",
+   "suggested_area_sqft": 614.2
+  },
+  {
+   "area_sqft": null,
+   "id": "sec3_east_triangle",
+   "label": "Main roof - east triangle",
+   "notes": "East hip end of the main roof.",
+   "pitch": null,
+   "polygon_xy": [
+    [
+     772,
+     401
+    ],
+    [
+     772,
+     553
+    ],
+    [
+     701,
+     470
+    ]
+   ],
+   "status": "draft",
+   "plan_area_sqft": 244.6,
+   "edge_lengths_ft": [
+    32.4,
+    23.3,
+    21.1
+   ],
+   "suggested_pitch": "5/12",
+   "suggested_area_sqft": 265.0
+  },
+  {
+   "area_sqft": null,
+   "id": "sec4_west_face",
+   "label": "Main roof - west face",
+   "notes": "West hip end of the main roof, with the small jog where the ridge steps down toward the southwest gable. The jog and the gable peak come from the report diagram and the zoomed photo crop.",
+   "pitch": null,
+   "polygon_xy": [
+    [
+     512,
+     398
+    ],
+    [
+     578,
+     470
+    ],
+    [
+     565,
+     480
+    ],
+    [
+     555,
+     522
+    ],
+    [
+     510,
+     572
+    ],
+    [
+     512,
+     554
+    ]
+   ],
+   "status": "draft",
+   "plan_area_sqft": 273.4,
+   "edge_lengths_ft": [
+    20.8,
+    3.5,
+    9.2,
+    14.3,
+    3.9,
+    33.2
+   ],
+   "suggested_pitch": "5/12",
+   "suggested_area_sqft": 296.2
+  },
+  {
+   "area_sqft": null,
+   "id": "sec5_sw_gable",
+   "label": "Southwest gable triangle",
+   "notes": "Gable triangle sticking out at the southwest corner of the main roof. Peak and base read from the zoomed photo crop; the gable's base sits below the main roof's south edge, as in the report diagram.",
+   "pitch": null,
+   "polygon_xy": [
+    [
+     555,
+     522
+    ],
+    [
+     510,
+     572
+    ],
+    [
+     605,
+     575
+    ]
+   ],
+   "status": "draft",
+   "plan_area_sqft": 110.7,
+   "edge_lengths_ft": [
+    14.3,
+    20.2,
+    15.5
+   ],
+   "suggested_pitch": "5/12",
+   "suggested_area_sqft": 119.9
+  },
+  {
+   "area_sqft": null,
+   "id": "sec6_valley_strip",
+   "label": "Valley strip between gable and south slope",
+   "notes": "Thin valley strip between the southwest gable and the south trapezoid, following the dark diagonal band in the photo.",
+   "pitch": null,
+   "polygon_xy": [
+    [
+     565,
+     480
+    ],
+    [
+     578,
+     470
+    ],
+    [
+     596,
+     554
+    ],
+    [
+     605,
+     575
+    ],
+    [
+     555,
+     522
+    ]
+   ],
+   "status": "draft",
+   "plan_area_sqft": 88.1,
+   "edge_lengths_ft": [
+    3.5,
+    18.3,
+    4.9,
+    15.5,
+    9.2
+   ],
+   "suggested_pitch": "5/12",
+   "suggested_area_sqft": 95.4
+  },
+  {
+   "area_sqft": null,
+   "id": "sec7_north_detached_north",
+   "label": "Detached building north - north face",
+   "notes": "North face of the detached gable building north of the house. Ridge runs east-west; the dark north face meets the brown south face at y=250 in the photo.",
+   "pitch": null,
+   "polygon_xy": [
+    [
+     622,
+     195
+    ],
+    [
+     748,
+     195
+    ],
+    [
+     748,
+     250
+    ],
+    [
+     622,
+     250
+    ]
+   ],
+   "status": "draft",
+   "plan_area_sqft": 314.2,
+   "edge_lengths_ft": [
+    26.8,
+    11.7,
+    26.8,
+    11.7
+   ],
+   "suggested_pitch": "5/12",
+   "suggested_area_sqft": 340.4
+  },
+  {
+   "area_sqft": null,
+   "id": "sec8_north_detached_south",
+   "label": "Detached building north - south face",
+   "notes": "South face of the detached gable building north of the house. The white lattice pergola below it is NOT roof.",
+   "pitch": null,
+   "polygon_xy": [
+    [
+     622,
+     250
+    ],
+    [
+     748,
+     250
+    ],
+    [
+     748,
+     330
+    ],
+    [
+     622,
+     330
+    ]
+   ],
+   "status": "draft",
+   "plan_area_sqft": 457.0,
+   "edge_lengths_ft": [
+    26.8,
+    17.0,
+    26.8,
+    17.0
+   ],
+   "suggested_pitch": "5/12",
+   "suggested_area_sqft": 495.1
+  },
+  {
+   "area_sqft": null,
+   "id": "sec9_small_detached_west",
+   "label": "Small detached gable - west face",
+   "notes": "West face of the small detached gable. Placed from the report diagram only: a big tree covers this spot in the photo, so the outline cannot be verified against the photo.",
+   "pitch": null,
+   "polygon_xy": [
+    [
+     512,
+     188
+    ],
+    [
+     537,
+     188
+    ],
+    [
+     537,
+     231
+    ],
+    [
+     512,
+     231
+    ]
+   ],
+   "status": "draft",
+   "plan_area_sqft": 48.7,
+   "edge_lengths_ft": [
+    5.3,
+    9.2,
+    5.3,
+    9.2
+   ],
+   "suggested_pitch": "5/12",
+   "suggested_area_sqft": 52.8
+  },
+  {
+   "area_sqft": null,
+   "id": "sec10_small_detached_east",
+   "label": "Small detached gable - east face",
+   "notes": "East face of the small detached gable. Placed from the report diagram only: a big tree covers this spot in the photo, so the outline cannot be verified against the photo.",
+   "pitch": null,
+   "polygon_xy": [
+    [
+     537,
+     188
+    ],
+    [
+     562,
+     188
+    ],
+    [
+     562,
+     231
+    ],
+    [
+     537,
+     231
+    ]
+   ],
+   "status": "draft",
+   "plan_area_sqft": 48.7,
+   "edge_lengths_ft": [
+    5.3,
+    9.2,
+    5.3,
+    9.2
+   ],
+   "suggested_pitch": "5/12",
+   "suggested_area_sqft": 52.8
+  }
+ ],
+ "source": "Drawn 2026-12-06 from the Roofr report diagram (p.2) traced onto the satellite photo. Main hip outline from the app's Microsoft building footprint; ridge ends grounded on the photo; SW gable read from a zoomed crop of the photo; detached north building read from a zoomed crop; small detached placed from the diagram (tree-covered).",
+ "status": "draft",
+ "status_note": "All 10 sections drawn 2026-12-06 from the Roofr report diagram (p.2) as layout guide, placed on the photo. Sections 1-8 follow visible photo edges (main hip outline from the app footprint, ridge ends grounded on the photo). Sections 9-10 (small detached gable) are placed from the report diagram only: a big tree covers that spot in the photo, so they cannot be verified against the photo. Nothing here is approved yet; Fadi reviews before any section is marked approved. Report ground truth (2,926 sq ft, 10 facets) is the answer key, not numbers copied onto these sections.",
+ "suggested": {
+  "pitch_applied_to_all_sections": "5/12",
+  "pitch_basis": "Pitch 5/12 applied to all sections at the owner's direction. Suggested areas are estimates, not measurements: suggested_area_sqft = plan_area_sqft x slope multiplier M = sqrt(1 + (5/12)^2) = 1.0833 (standard formula). Measured pitch/area_sqft stay null.",
+  "waste_percent": 15.0,
+  "waste_basis": "standards/waste_factors.json, class complex_cut_up = 0.15. Pulled from the standards file, never hardcoded.",
+  "slope_area_total_sqft": 2995.1,
+  "suggested_total_with_waste_sqft": 3444.4,
+  "ground_truth_total_sqft": 2926,
+  "note": "The suggested slope total runs +2.4% vs ground truth (2926 sq ft), because the suggestion applies one pitch throughout while the real roof may mix pitches. Order material from the suggested total with waste; check measurements against ground truth."
+ }
+}

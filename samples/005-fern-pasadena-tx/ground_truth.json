@@ -1,0 +1,19 @@
+{
+ "facet_count": 10,
+ "lengths_ft": {
+  "eaves": 251.2,
+  "hips": 111.0,
+  "rakes": 90.4,
+  "ridges": 64.2,
+  "valleys": 20.0,
+  "wall_flashing": 0.0
+ },
+ "not_included": {
+  "per_facet_areas": "Per-facet areas are not printed on the Roofr diagram. The report's measurements pages group them: main roof 6 facets = 1,920 sq ft (p.6), detached north 2 facets = 900 sq ft (p.7), small detached 2 facets = 107 sq ft (p.8). The drawn sections' suggested totals land within 7% of each group total.",
+  "photo_and_sections": "Photo and 10 sections built 2026-12-06 (see sections.json). Sections 9-10 are placed from the report diagram only: tree-covered, not verifiable from the photo."
+ },
+ "predominant_pitch": "5/12",
+ "roof_area_sqft": 2926,
+ "sample_id": "005-fern-pasadena-tx",
+ "source": "Roofr roof report bought by Fadi, sent 2026-12-06. Street address withheld from the published sample."
+}
