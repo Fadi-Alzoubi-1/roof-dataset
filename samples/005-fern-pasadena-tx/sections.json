@@ -38,23 +38,23 @@
     ],
     [
      701,
-     470
+     448
     ],
     [
      578,
-     470
+     448
     ]
    ],
    "status": "draft",
-   "plan_area_sqft": 612.3,
+   "plan_area_sqft": 421.3,
    "edge_lengths_ft": [
     55.4,
-    21.1,
+    18.1,
     26.2,
-    20.8
+    17.6
    ],
    "suggested_pitch": "5/12",
-   "suggested_area_sqft": 663.3
+   "suggested_area_sqft": 456.4
   },
   {
    "area_sqft": null,
@@ -65,31 +65,31 @@
    "polygon_xy": [
     [
      578,
-     470
+     448
     ],
     [
      701,
-     470
+     448
     ],
     [
      772,
      553
     ],
     [
-     596,
+     610,
      554
     ]
    ],
    "status": "draft",
-   "plan_area_sqft": 567.0,
+   "plan_area_sqft": 682.8,
    "edge_lengths_ft": [
     26.2,
-    23.3,
-    37.5,
-    18.3
+    27.0,
+    34.5,
+    23.6
    ],
    "suggested_pitch": "5/12",
-   "suggested_area_sqft": 614.2
+   "suggested_area_sqft": 739.7
   },
   {
    "area_sqft": null,
@@ -108,15 +108,15 @@
     ],
     [
      701,
-     470
+     448
     ]
    ],
    "status": "draft",
    "plan_area_sqft": 244.6,
    "edge_lengths_ft": [
     32.4,
-    23.3,
-    21.1
+    27.0,
+    18.1
    ],
    "suggested_pitch": "5/12",
    "suggested_area_sqft": 265.0
@@ -134,11 +134,11 @@
     ],
     [
      578,
-     470
+     448
     ],
     [
      565,
-     480
+     477
     ],
     [
      555,
@@ -154,17 +154,17 @@
     ]
    ],
    "status": "draft",
-   "plan_area_sqft": 273.4,
+   "plan_area_sqft": 298.3,
    "edge_lengths_ft": [
-    20.8,
-    3.5,
-    9.2,
+    17.6,
+    6.8,
+    9.8,
     14.3,
     3.9,
     33.2
    ],
    "suggested_pitch": "5/12",
-   "suggested_area_sqft": 296.2
+   "suggested_area_sqft": 323.2
   },
   {
    "area_sqft": null,
@@ -205,14 +205,14 @@
    "polygon_xy": [
     [
      565,
-     480
+     477
     ],
     [
      578,
-     470
+     448
     ],
     [
-     596,
+     610,
      554
     ],
     [
@@ -225,16 +225,16 @@
     ]
    ],
    "status": "draft",
-   "plan_area_sqft": 88.1,
+   "plan_area_sqft": 145.4,
    "edge_lengths_ft": [
-    3.5,
-    18.3,
-    4.9,
+    6.8,
+    23.6,
+    4.6,
     15.5,
-    9.2
+    9.8
    ],
    "suggested_pitch": "5/12",
-   "suggested_area_sqft": 95.4
+   "suggested_area_sqft": 157.5
   },
   {
    "area_sqft": null,
@@ -379,15 +379,15 @@
  ],
  "source": "Drawn 2026-12-06 from the Roofr report diagram (p.2) traced onto the satellite photo. Main hip outline from the app's Microsoft building footprint; ridge ends grounded on the photo; SW gable read from a zoomed crop of the photo; detached north building read from a zoomed crop; small detached placed from the diagram (tree-covered).",
  "status": "draft",
- "status_note": "All 10 sections drawn 2026-12-06 from the Roofr report diagram (p.2) as layout guide, placed on the photo. Sections 1-8 follow visible photo edges (main hip outline from the app footprint, ridge ends grounded on the photo). Sections 9-10 (small detached gable) are placed from the report diagram only: a big tree covers that spot in the photo, so they cannot be verified against the photo. Nothing here is approved yet; Fadi reviews before any section is marked approved. Report ground truth (2,926 sq ft, 10 facets) is the answer key, not numbers copied onto these sections.",
+ "status_note": "All 10 sections drawn 2026-12-06 from the Roofr report diagram (p.2) as layout guide, placed on the photo. CORRECTED 2026-12-07: the ridge was first drawn 22 px too low (y=470 instead of y=448), so the ridge and hip lines cut across the south slope instead of sitting on the real ridge - Fadi spotted it from the overlay. The ridge is now on the visible dark/light boundary (y=448) and the gable/strip follow the visible valley band. Sections 1-8 follow visible photo edges (main hip outline from the app footprint, ridge ends grounded on the photo). Sections 9-10 (small detached gable) are placed from the report diagram only: a big tree covers that spot in the photo, so they cannot be verified against the photo. Nothing here is approved yet; Fadi reviews before any section is marked approved. Report ground truth (2,926 sq ft, 10 facets) is the answer key, not numbers copied onto these sections.",
  "suggested": {
   "pitch_applied_to_all_sections": "5/12",
   "pitch_basis": "Pitch 5/12 applied to all sections at the owner's direction. Suggested areas are estimates, not measurements: suggested_area_sqft = plan_area_sqft x slope multiplier M = sqrt(1 + (5/12)^2) = 1.0833 (standard formula). Measured pitch/area_sqft stay null.",
   "waste_percent": 15.0,
   "waste_basis": "standards/waste_factors.json, class complex_cut_up = 0.15. Pulled from the standards file, never hardcoded.",
-  "slope_area_total_sqft": 2995.1,
-  "suggested_total_with_waste_sqft": 3444.4,
+  "slope_area_total_sqft": 3002.8,
+  "suggested_total_with_waste_sqft": 3453.2,
   "ground_truth_total_sqft": 2926,
-  "note": "The suggested slope total runs +2.4% vs ground truth (2926 sq ft), because the suggestion applies one pitch throughout while the real roof may mix pitches. Order material from the suggested total with waste; check measurements against ground truth."
+  "note": "The suggested slope total runs +2.6% vs ground truth (2926 sq ft), because the suggestion applies one pitch throughout while the real roof may mix pitches. Order material from the suggested total with waste; check measurements against ground truth."
  }
 }
