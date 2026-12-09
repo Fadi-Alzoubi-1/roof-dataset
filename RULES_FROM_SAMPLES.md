@@ -62,3 +62,13 @@ built by rules 2–4, tested against all 7 reports as answer keys
 (facet count + layout match) before any claim that it works for every
 address. No per-roof tracing: the samples are the test set, not the
 product.
+
+## Rule 5 — the map view is never a limit for the borders (Fadi, Dec 9, 2026)
+
+Draw like an AutoCAD drafter who is given the satellite image: the photo is the
+only source for the roof borders, drawn as clean engineering shapes (rectangles,
+triangles, trapezoids) with straight lines. The map view (Microsoft building
+footprint) is a hint, never a limit — it is 3–5 ft off the photo's true edges
+and it merges separate masses into one polygon, so it must not constrain any
+border. Corners are grounded on the photo itself and cleaned into true
+rectangles (parallel sides, right angles) before the faces are built from them.
